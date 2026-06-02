@@ -1,0 +1,47 @@
+---
+# F-Droid repository configuration for ryanpeach-android/fdroid
+#
+# This file is committed to git, so it MUST NOT contain any secrets.
+# The signing keystore and its passwords are provided at build time via
+# environment variables (see the {env: ...} values below) and GitHub Actions
+# secrets. See README.md for the full setup.
+#
+# Full reference of every available option:
+# https://gitlab.com/fdroid/fdroidserver/-/blob/master/examples/config.yml
+
+# Path to the Android SDK. Defaults to $ANDROID_HOME, which is set by CI.
+# sdk_path: $ANDROID_HOME
+
+# --- Repository identity ---------------------------------------------------
+
+# Canonical URL of the repository. Must end in "/repo". This is how the repo
+# identifies itself to the F-Droid client, so it has to match where the repo
+# is actually published (here: GitHub Pages for this repository).
+repo_url: https://ryanpeach-android.github.io/fdroid/repo
+repo_name: ryanpeach's F-Droid Repo
+repo_description: >-
+  Personal F-Droid repository hosted on GitHub Pages.
+repo_icon: icon.png
+
+# Base URL for per-package web pages. Disabled (no website beyond the repo).
+repo_web_base_url: null
+
+# Number of versions to keep in the main repo before moving older ones to an
+# archive repo. 0 disables the archive entirely.
+archive_older: 0
+
+# --- Signing ---------------------------------------------------------------
+#
+# The keystore file and its passwords are SECRETS and are never committed.
+#   * Generate the keystore once with scripts/generate-keystore.sh
+#   * Store it (base64) and the passwords as GitHub Actions secrets
+#   * CI decodes it to ./keystore.p12 and exports the passwords as env vars
+#
+keystore: keystore.p12
+repo_keyalias: fdroidrepo
+keystorepass: {env: KEYSTORE_PASS}
+keypass: {env: KEY_PASS}
+keydname: CN=ryanpeach-android, OU=F-Droid
+
+# Provide a static "current version" symlink for each app's latest APK.
+make_current_version_link: false

@@ -26,9 +26,36 @@ render.experimental.xml
 # Keystore files
 *.jks
 *.keystore
+*.p12
 
 # Google Services (e.g. APIs or Firebase)
 google-services.json
 
 # Android Profiling
 *.hprof
+
+# ---------------------------------------------------------------------------
+# F-Droid server
+# ---------------------------------------------------------------------------
+# APKs are normally ignored above, but an F-Droid repo tracks the published
+# APKs under repo/. Keep those, ignore everything else.
+!repo/*.apk
+
+# fdroid working directories and caches
+/tmp/
+/cache/
+/.fdroid.yml
+/.fdroid.json
+/.fdroid.txt
+config/secrets.yml
+
+# Generated index/metadata artifacts. These are produced fresh by CI on every
+# build and deployed to GitHub Pages, so there is no need to commit them.
+repo/index*
+repo/entry*
+repo/icons/
+repo/icons-*/
+repo/diff/
+repo/status/
+repo/cache.json
+archive/
